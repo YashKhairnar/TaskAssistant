@@ -1,0 +1,66 @@
+{
+    "info": {
+    "_postman_id": "8b7b9a2a-2f56-4f28-9d11-111111111111",
+    "name": "SprintSage Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+    {
+    "name": "Create Task",
+    "request": {
+    "method": "POST",
+    "header": [
+    {"key": "Content-Type", "value": "application/json"}
+    ],
+    "url": {"raw": "{{base_url}}/tasks", "host": ["{{base_url}}"], "path": ["tasks"]},
+    "body": {
+    "mode": "raw",
+    "raw": "{\n \"title\": \"Finish ANPR demo\",\n \"priority\": 1,\n \"due_date\": \"2025-11-04\"\n}"
+    }
+    }
+    },
+    {
+    "name": "List Tasks",
+    "request": {"method": "GET", "url": {"raw": "{{base_url}}/tasks", "host": ["{{base_url}}"], "path": ["tasks"]}}
+    },
+    {
+    "name": "Plan Task (Auto-Plan)",
+    "request": {
+    "method": "POST",
+    "url": {"raw": "{{base_url}}/plan/1", "host": ["{{base_url}}"], "path": ["plan", "1"]}
+    }
+    },
+    {
+    "name": "Schedule (Google Calendar)",
+    "request": {
+    "method": "POST",
+    "header": [
+    {"key": "Content-Type", "value": "application/json"},
+    {"key": "X-Google-Access-Token", "value": "{{google_access_token}}"}
+    ],
+    "url": {"raw": "{{base_url}}/schedule", "host": ["{{base_url}}"], "path": ["schedule"]},
+    "body": {"mode": "raw", "raw": "{\n \"horizon_minutes\": 180,\n \"calendar_id\": \"primary\"\n}"}
+    }
+    },
+    {
+    "name": "Stand-Up",
+    "request": {"method": "GET", "url": {"raw": "{{base_url}}/standup", "host": ["{{base_url}}"], "path": ["standup"]}}
+    },
+    {
+    "name": "Google FreeBusy Debug",
+    "request": {
+    "method": "GET",
+    "header": [{"key": "X-Google-Access-Token", "value": "{{google_access_token}}"}],
+    "url": {"raw": "{{base_url}}/google/freebusy?horizon_minutes=180&calendar_id=primary", "host": ["{{base_url}}"], "path": ["google", "freebusy"], "query": [{"key": "horizon_minutes", "value": "180"}, {"key": "calendar_id", "value": "primary"}]}
+    }
+    },
+    {
+    "name": "Tool: GitHub (mock)",
+    "request": {
+    "method": "POST",
+    "header": [{"key": "Content-Type", "value": "application/json"}],
+    "url": {"raw": "{{base_url}}/tools/github", "host": ["{{base_url}}"], "path": ["tools", "github"]}
+    }
+    }
+    ]
+}
