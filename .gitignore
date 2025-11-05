@@ -7,7 +7,16 @@ __pycache__/
 
 # Environment variables
 .env
+.env.*
+*.env
+.env.bak
 .env.local
+.env.*.local
+
+# TaskAssistant specific env files
+TaskAssistant/.env
+TaskAssistant/.env.*
+TaskAssistant/*.env
 
 # Database
 *.db
