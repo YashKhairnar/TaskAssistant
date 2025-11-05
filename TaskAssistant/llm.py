@@ -1,7 +1,7 @@
 # app/llm.py
 import os
 import json
-from typing import List
+from typing import List, Optional
 import httpx
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -30,7 +30,7 @@ async def _gemini_json(system: str, user: str) -> str:
         text = data["candidates"][0]["content"]["parts"][0]["text"]
         return text
 
-async def llm_plan_subtasks(title: str, description: str | None) -> List[dict]:
+async def llm_plan_subtasks(title: str, description: Optional[str] = None) -> List[dict]:
     if not USE_LLM:
         # heuristic fallback: 3 simple steps
         steps = [
@@ -56,7 +56,7 @@ async def llm_plan_subtasks(title: str, description: str | None) -> List[dict]:
             {"title": f"Review & deliver: {title}", "estimate_mins": 20}
         ]
 
-async def llm_standup(yesterday: list[str], today: list[str], blockers: list[str]) -> dict:
+async def llm_standup(yesterday: List[str], today: List[str], blockers: List[str]) -> dict:
     if not USE_LLM:
         return {"yesterday": yesterday[:5], "today": today[:5], "blockers": blockers[:3]}
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from typing import Optional
 import httpx
 
 DEFAULT_CAL_ID = os.getenv("GOOGLE_CALENDAR_ID", "primary")
@@ -11,7 +12,7 @@ async def freebusy(
     access_token: str,
     time_min_iso: str,
     time_max_iso: str,
-    calendar_id: str | None = None,
+    calendar_id: Optional[str] = None,
 ):
     """Call Google FreeBusy endpoint for the given window."""
     cal_id = calendar_id or DEFAULT_CAL_ID

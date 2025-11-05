@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from dateutil import tz
+from typing import List
 from sqlalchemy.orm import Session
 from .models import Task, Subtask, Schedule
 from .google_calendar import freebusy, create_event
@@ -10,7 +11,7 @@ def _now_tz(tzname: str) -> datetime:
 def _iso(dt: datetime) -> str:
     return dt.isoformat()
 
-async def schedule_high_priority(db: Session, access_token: str, horizon_minutes: int, calendar_id: str, tzname: str = "America/Los_Angeles") -> list[Schedule]:
+async def schedule_high_priority(db: Session, access_token: str, horizon_minutes: int, calendar_id: str, tzname: str = "America/Los_Angeles") -> List[Schedule]:
     q = (db.query(Subtask, Task)
          .join(Task, Subtask.task_id == Task.id)
          .filter(Subtask.status == "todo")

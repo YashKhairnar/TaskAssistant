@@ -1,8 +1,9 @@
 from sqlalchemy.orm import Session
+from typing import List
 from .models import Task, Subtask
 from .llm import llm_plan_subtasks
 
-async def plan_task(db: Session, task_id: int) -> list[Subtask]:
+async def plan_task(db: Session, task_id: int) -> List[Subtask]:
     task = db.query(Task).filter(Task.id == task_id).first()
     if not task:
         raise ValueError("Task not found")

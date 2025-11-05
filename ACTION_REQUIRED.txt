@@ -1,0 +1,19 @@
+
+🚨 ACTION REQUIRED: Update Telnyx Webhook URL
+==============================================
+
+Your ngrok URL is: https://neustic-fatherly-jude.ngrok-free.dev
+
+1. Go to: https://portal.telnyx.com/
+2. Navigate to: Call Control → Connections
+3. Find connection: 2821479639577265544
+4. Click Edit
+5. Set Inbound Webhook URL to:
+   https://neustic-fatherly-jude.ngrok-free.dev/webhook/telnyx
+6. Set Method: POST
+7. Save
+
+Then make a test call and you should see webhook logs!
+
+See FIX_WEBHOOK_NOW.md for full instructions.
+

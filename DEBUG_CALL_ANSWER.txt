@@ -1,0 +1,28 @@
+
+🔍 DEBUGGING: Why call isn't answering
+========================================
+
+Check these when you make a call:
+
+1. Server logs should show:
+   📞 Received Telnyx webhook: call.initiated
+   ✅ Answering incoming call: [call-id]
+   ✅ Returning call control commands
+
+2. If you DON'T see webhook logs:
+   → Webhook URL not configured in Telnyx
+   → Run: ./setup_ngrok.sh
+   → Update Telnyx dashboard with ngrok URL
+
+3. If you see webhook but call doesn't answer:
+   → Check Telnyx webhook delivery logs
+   → Verify connection settings
+   → The code now uses BOTH webhook response AND API call
+
+4. Test webhook manually:
+   curl -X POST http://localhost:8000/webhook/telnyx \
+     -H 'Content-Type: application/json' \
+     -d '{"data":{"event_type":"call.initiated","call_control_id":"test"}}'
+
+See TROUBLESHOOT_CALL_ANSWER.md for full guide.
+

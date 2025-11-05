@@ -1,6 +1,6 @@
 # TaskAssistant/schemas.py
 from pydantic import BaseModel, ConfigDict
-from typing import Optional
+from typing import Optional, List
 
 class TaskCreate(BaseModel):
     title: str
@@ -43,13 +43,23 @@ class ScheduleOut(BaseModel):
 
     id: int
     task_id: int
-    subtask_id: int | None
+    subtask_id: Optional[int]
     start_iso: str
     end_iso: str
     confidence: float
-    gcal_event_id: str | None
+    gcal_event_id: Optional[str]
 
 class StandupOut(BaseModel):
-    yesterday: list[str]
-    today: list[str]
-    blockers: list[str]
+    yesterday: List[str]
+    today: List[str]
+    blockers: List[str]
+
+class CallTranscriptOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    
+    id: int
+    telnyx_call_id: Optional[str]
+    phone_number: Optional[str]
+    transcript: str
+    processed: str
+    created_at: str
